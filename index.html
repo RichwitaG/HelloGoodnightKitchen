@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Goodnight Kitchen | Where the Kitchen Table Becomes the Boardroom</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #FFF8F0;
+            color: #2C1810;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section with Stock Photo Background */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.85) 0%, rgba(210, 105, 30, 0.8) 25%, rgba(218, 165, 32, 0.75) 50%, rgba(255, 105, 180, 0.7) 100%),
+                        url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&h=900&fit=crop') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/><path d="M30,50 Q50,30 70,50 T30,50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.3"/></svg>') repeat;
+            background-size: 150px 150px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-150px, -150px); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        .nav {
+            padding: 30px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .nav-links a:hover {
+            transform: translateY(-2px);
+            color: #FFD700;
+        }
+        
+        .hero-content {
+            padding: 180px 0 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(139, 69, 19, 0.4);
+        }
+        
+        .hero-text h1 span {
+            color: #FFD700;
+            font-style: italic;
+        }
+        
+        .hero-text .subtitle {
+            color: #FFF8F0;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+        }
+        
+        .hero-text p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2rem;
+            margin-bottom: 45px;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.2);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #8B4513;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.4);
+            background: #FFD700;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 20px 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .recipe-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(139, 69, 19, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .recipe-card::before {
+            content: '🍯';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+        }
+        
+        .recipe-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #8B4513;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .recipe-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .recipe-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFF8F0, #FFE4B5);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .recipe-item:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, #FFE4B5, #FFD700);
+        }
+        
+        .recipe-emoji {
+            font-size: 1.8rem;
+        }
+        
+        .recipe-text {
+            color: #5A3A1A;
+            font-weight: 500;
+        }
+        
+        /* Photo Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .photo-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(139, 69, 19, 0.9), transparent);
+            padding: 30px 20px 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-item:hover .photo-overlay {
+            transform: translateY(0);
+        }
+        
+        .photo-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .photo-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* About Section with Background Image */
+        .about {
+            padding: 100px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)),
+                        url('https://images.unsplash.com/photo-1495195134817-aeb325a55b65?w=1600&h=600&fit=crop') center/cover;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        
+        .section-header p {
+            color: #5A3A1A;
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #8B4513;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .about-text p {
+            color: #5A3A1A;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+        
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(139, 69, 19, 0.2);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #FFD700, #DAA520);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #FFF8F0, white);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            border: 2px solid transparent;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #8B4513, #D2691E, #DAA520, #FF69B4);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15);
+            border-color: #FF69B4;
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #D2691E, #8B4513);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+        
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #8B4513;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .service-card p {
+            color: #5A3A1A;
+            line-height: 1.8;
+        }
+        
+        /* Episodes Section with Pink Accent */
+        .episodes {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #FF69B4 100%);
+            position: relative;
+        }
+        
+        .episodes::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 215, 0, 0.03) 10px,
+                rgba(255, 215, 0, 0.03) 20px
+            );
+        }
+        
+        .episodes .section-header h2 {
+            color: white;
+        }
+        
+        .episodes .section-header p {
+            color: #FFE4B5;
+        }
+        
+        .episode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .episode-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .episode-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .episode-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .episode-header {
+            background: linear-gradient(135deg, #DAA520, #FFD700);
+            padding: 30px;
+            position: relative;
+        }
+        
+        .episode-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: white;
+            font-weight: 900;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        
+        .episode-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .episode-date {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+        
+        .episode-body {
+            padding: 30px;
+        }
+        
+        .episode-description {
+            color: #5A3A1A;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .episode-link {
+            color: #8B4513;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .episode-link:hover {
+            color: #DAA520;
+            transform: translateX(5px);
+        }
+        
+        /* Market Section */
+        .market {
+            padding: 100px 0;
+            background: #FFF8F0;
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .market-item {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .market-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .market-image {
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .market-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .market-item:hover .market-image img {
+            transform: scale(1.1);
+        }
+        
+        .market-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+        
+        .market-price {
+            color: #FF69B4;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* Countdown Section */
+        .countdown-section {
+            background: linear-gradient(135deg, #DAA520, #FFD700);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .countdown-section::before {
+            content: '🍽️';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.05;
+            left: -100px;
+            top: -100px;
+            transform: rotate(-15deg);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .countdown-item {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            min-width: 140px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.2);
+        }
+        
+        .countdown-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+        
+        .countdown-label {
+            color: #5A3A1A;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        
+        /* Form Section */
+        .signup-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #FFF8F0, #FFE4B5);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 30px 60px rgba(139, 69, 19, 0.15);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .form-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+        
+        .form-header p {
+            color: #5A3A1A;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #8B4513;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 16px;
+            border: 2px solid #D2691E;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #8B4513;
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            gap: 12px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #8B4513;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(139, 69, 19, 0.4);
+            background: linear-gradient(135deg, #D2691E, #DAA520);
+        }
+        
+        /* Values Section */
+        .values {
+            padding: 100px 0;
+            background: #FFF8F0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .value-item {
+            text-align: center;
+        }
+        
+        .value-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.2);
+        }
+        
+        .value-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .value-item p {
+            color: #5A3A1A;
+            line-height: 1.8;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2C1810, #5A3A1A);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        
+        .footer p,
+        .footer a {
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: #FFD700;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+        }
+        
+        .social-link:hover {
+            background: #FFD700;
+            color: #8B4513;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content,
+            .about-grid,
+            .form-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .countdown {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">Hello Goodnight Kitchen</a>
+                <ul class="nav-links">
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#episodes">Episodes</a></li>
+                    <li><a href="#market">Shop</a></li>
+                    <li><a href="#signup">Join Table</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Where the <span>Kitchen Table</span> Becomes the Boardroom</h1>
+                    <p class="subtitle">& Difficult Conversations Happen with Love</p>
+                    <p>Pull up a chair to Brooklyn's most transformative kitchen. We're cooking up more than meals—we're serving solutions, seasoned with compassion and garnished with hope.</p>
+                    <div class="btn-group">
+                        <a href="#signup" class="btn-primary">Join Our Table</a>
+                        <a href="#episodes" class="btn-secondary">Watch Episodes</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="recipe-card">
+                        <h3 class="recipe-header">Today's Menu</h3>
+                        <div class="recipe-items">
+                            <div class="recipe-item">
+                                <span class="recipe-emoji">🍯</span>
+                                <span class="recipe-text">Honey-glazed healing conversations</span>
+                            </div>
+                            <div class="recipe-item">
+                                <span class="recipe-emoji">🍗</span>
+                                <span class="recipe-text">Soul-warming chicken & truth</span>
+                            </div>
+                            <div class="recipe-item">
+                                <span class="recipe-emoji">🥘</span>
+                                <span class="recipe-text">One-pot community solutions</span>
+                            </div>
+                            <div class="recipe-item">
+                                <span class="recipe-emoji">☕</span>
+                                <span class="recipe-text">Morning coffee & strategy sessions</span>
+                            </div>
+                            <div class="recipe-item">
+                                <span class="recipe-emoji">🍞</span>
+                                <span class="recipe-text">Breaking bread, breaking barriers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kitchen Moments</h2>
+                <p>Where every dish tells a story of transformation</p>
+            </div>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" alt="Food preparation">
+                    <div class="photo-overlay">
+                        <h3 class="photo-title">Community Feast</h3>
+                        <p class="photo-description">Breaking bread, building bridges</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Kitchen conversation">
+                    <div class="photo-overlay">
+                        <h3 class="photo-title">Kitchen Conversations</h3>
+                        <p class="photo-description">Where policy meets pie</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&h=300&fit=crop" alt="Coffee meeting">
+                    <div class="photo-overlay">
+                        <h3 class="photo-title">Morning Strategy</h3>
+                        <p class="photo-description">Coffee and community planning</p>
+                    </div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1609501676725-7186f017a4b7?w=400&h=300&fit=crop" alt="Market fresh">
+                    <div class="photo-overlay">
+                        <h3 class="photo-title">Market Fresh</h3>
+                        <p class="photo-description">Supporting local farmers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Kitchen Revolution</h2>
+                <p>Where food becomes the universal language for change</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Real Kitchens. Real Talk. Real Change.</h3>
+                    <p>From my grandmother's cast iron to your family's table, we're transforming how difficult conversations happen. No commercial kitchen. No fake smiles. Just authentic spaces where CEOs and single mothers share recipes and revelations.</p>
+                    <p>This is where housing policy meets honey chicken. Where healthcare meets heritage cooking. Where your story becomes part of a movement that's changing how Brooklyn—and America—addresses what really matters.</p>
+                    <p>Because the most important decisions aren't made in boardrooms. They're made where we break bread together.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop" alt="Kitchen gathering">
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Episodes Planned</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50K</div>
+                            <div class="stat-label">Lives Touched</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Cities Reached</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Recipes Shared</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>What's Cooking</h2>
+                <p>Every dish tells a story. Every story changes a life.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📺</div>
+                    <h3>Kitchen Diaries</h3>
+                    <p>45-90 minute episodes where we tackle everything from gentrification to grief, all while making grandma's recipes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎭</div>
+                    <h3>Behind the Beret</h3>
+                    <p>The raw, unfiltered conversations that happen when the cameras stop rolling. Premium content for our inner circle.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏘️</div>
+                    <h3>Community Table</h3>
+                    <p>Monthly Markets, pop-up dinners, and gatherings where online conversations become real-world connections.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>Recipe for Change</h3>
+                    <p>Cookbook meets policy manual. Every recipe paired with actionable steps for community transformation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Young Chefs Program</h3>
+                    <p>Teaching 5th graders entrepreneurship through food. They design, we produce, everyone wins.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Corporate Kitchen</h3>
+                    <p>Bringing difficult workplace conversations to the table. Team building that actually builds teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Episodes Section -->
+    <section class="episodes" id="episodes">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">Recent Episodes</h2>
+                <p style="color: #FFE4B5;">Stories that simmer, conversations that sizzle</p>
+            </div>
+            <div class="episode-grid">
+                <div class="episode-card">
+                    <div class="episode-image" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=200&fit=crop');"></div>
+                    <div class="episode-header">
+                        <div class="episode-number">01</div>
+                        <h3 class="episode-title">Honey Glazed Housing Crisis</h3>
+                        <p class="episode-date">December 1, 2024</p>
+                    </div>
+                    <div class="episode-body">
+                        <p class="episode-description">A landlord and tenant share hot honey chicken while negotiating what fair really means in Brooklyn's housing market.</p>
+                        <a href="#" class="episode-link">Watch Episode →</a>
+                    </div>
+                </div>
+                
+                <div class="episode-card">
+                    <div class="episode-image" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=200&fit=crop');"></div>
+                    <div class="episode-header" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                        <div class="episode-number">02</div>
+                        <h3 class="episode-title">Breaking Bread, Breaking Barriers</h3>
+                        <p class="episode-date">December 8, 2024</p>
+                    </div>
+                    <div class="episode-body">
+                        <p class="episode-description">Three generations of women make cornbread while discussing how to break cycles of poverty and trauma.</p>
+                        <a href="#" class="episode-link">Watch Episode →</a>
+                    </div>
+                </div>
+                
+                <div class="episode-card">
+                    <div class="episode-image" style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=200&fit=crop');"></div>
+                    <div class="episode-header" style="background: linear-gradient(135deg, #D2691E, #FF69B4);">
+                        <div class="episode-number">03</div>
+                        <h3 class="episode-title">Soup Joumou & Freedom</h3>
+                        <p class="episode-date">January 1, 2025</p>
+                    </div>
+                    <div class="episode-body">
+                        <p class="episode-description">Making Haiti's independence soup while discussing what freedom means for immigrants in America today.</p>
+                        <a href="#" class="episode-link">Coming Soon →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section class="market" id="market">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kitchen Market</h2>
+                <p>Take the conversation home with you</p>
+            </div>
+            <div class="market-grid">
+                <div class="market-item">
+                    <div class="market-image">
+                        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=250&h=250&fit=crop" alt="Cookbook">
+                    </div>
+                    <h3 class="market-title">Recipe for Change</h3>
+                    <p class="market-price">$35</p>
+                </div>
+                <div class="market-item">
+                    <div class="market-image">
+                        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=250&h=250&fit=crop" alt="Honey jar">
+                    </div>
+                    <h3 class="market-title">Brooklyn Honey</h3>
+                    <p class="market-price">$18</p>
+                </div>
+                <div class="market-item">
+                    <div class="market-image">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=250&h=250&fit=crop" alt="Kitchen tools">
+                    </div>
+                    <h3 class="market-title">Kitchen Essentials</h3>
+                    <p class="market-price">$45</p>
+                </div>
+                <div class="market-item">
+                    <div class="market-image">
+                        <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=250&h=250&fit=crop" alt="Coffee blend">
+                    </div>
+                    <h3 class="market-title">Morning Blend Coffee</h3>
+                    <p class="market-price">$22</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; color: white; margin-bottom: 10px;">Next Episode Drops</h2>
+            <p style="color: white; font-size: 1.3rem;">December 8, 2024 at 7:00 PM EST</p>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">06</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">14</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">38</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">42</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Secret Ingredients</h2>
+                <p>The values that make every conversation transformative</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">❤️</div>
+                    <h4>Love First</h4>
+                    <p>Every difficult conversation starts and ends with love. Even when we disagree, we care.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🤝</div>
+                    <h4>Real Solutions</h4>
+                    <p>We don't just talk about problems. Every episode includes actionable next steps.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🌍</div>
+                    <h4>Cultural Honor</h4>
+                    <p>Food is heritage. Every recipe honors the cultures that created them.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">📢</div>
+                    <h4>Amplify Voices</h4>
+                    <p>The people closest to problems are closest to solutions. We pass the mic.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🔄</div>
+                    <h4>Pay It Forward</h4>
+                    <p>Every viewer becomes part of the solution. Watch, learn, then do.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✊</div>
+                    <h4>Action Always</h4>
+                    <p>Talk without action is just noise. We measure success by lives changed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Section -->
+    <section class="signup-section" id="signup">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h3>Pull Up a Chair</h3>
+                    <p>Join our table. Change the conversation.</p>
+                </div>
+                <form id="signupForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Zip Code</label>
+                            <input type="text" name="zipCode">
+                        </div>
+                        <div class="form-group">
+                            <label>How Can You Help?</label>
+                            <select name="interest">
+                                <option value="">Select...</option>
+                                <option value="watch">Watch & Share Episodes</option>
+                                <option value="attend">Attend Monthly Markets</option>
+                                <option value="host">Host a Kitchen Conversation</option>
+                                <option value="sponsor">Become a Sponsor</option>
+                                <option value="volunteer">Volunteer</option>
+                                <option value="story">Share My Story</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>What conversation needs to happen?</label>
+                        <input type="text" name="conversation" placeholder="Tell us what difficult conversation you think needs love...">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Send me weekly recipes & episode updates</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="textOptIn" name="textOptIn">
+                        <label for="textOptIn">Text me about live events & gatherings</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Join the Kitchen Revolution 🍯</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Hello Goodnight Kitchen</h3>
+                    <p>Transforming difficult conversations into delicious solutions. Part of the Majenta Kelly Ecosystem, building bridges one meal at a time.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">▶</a>
+                        <a href="#" class="social-link">🎵</a>
+                        <a href="#" class="social-link">f</a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Watch</h3>
+                    <p><a href="#">Episodes</a><br>
+                    <a href="#">Behind the Beret</a><br>
+                    <a href="#">Live Streams</a><br>
+                    <a href="#">Recipes</a></p>
+                </div>
+                <div>
+                    <h3>Connect</h3>
+                    <p><a href="#">Monthly Markets</a><br>
+                    <a href="#">Host a Kitchen</a><br>
+                    <a href="#">Share Your Story</a><br>
+                    <a href="#">Partner With Us</a></p>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Brooklyn, NY<br>
+                    hello@hellogoodnight.kitchen<br>
+                    @hellogoodnight</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 30px; color: rgba(255, 255, 255, 0.6);">
+                <p>© 2024 Hello Goodnight Kitchen | Where Difficult Conversations Happen with Love</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const target = new Date('2024-12-08T19:00:00').getTime();
+            const now = new Date().getTime();
+            const difference = target - now;
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Welcome to the Kitchen Revolution! Check your email for your first recipe and episode link.');
+        });
+    </script>
+</body>
+</html>
